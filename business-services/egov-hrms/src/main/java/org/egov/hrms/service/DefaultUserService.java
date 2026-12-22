@@ -107,7 +107,8 @@ public class DefaultUserService implements UserService {
 			List<LinkedHashMap<String, Object>> users = (List<LinkedHashMap<String, Object>>) responseMap.get("user");
 			if(users.size()==0)
 				createInternalMicroserviceUser(requestInfo);
-			internalMicroserviceRoleUuid = (String) users.get(0).get("uuid");
+			else
+				internalMicroserviceRoleUuid = (String) users.get(0).get("uuid");
 		}catch (Exception e) {
 			throw new CustomException("EG_USER_SEARCH_ERROR", "Service returned null while fetching user");
 		}
